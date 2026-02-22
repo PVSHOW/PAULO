@@ -1,0 +1,166 @@
+:root {
+    --bg-color: #0d0e15;
+    --text-color: #e2e8f0;
+    --accent-color: #9d4edd;
+    --accent-hover: #c77dff;
+    --container-bg: rgba(255, 255, 255, 0.03);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: radial-gradient(circle at center, #1a1525 0%, #0d0e15 100%);
+    overflow: hidden;
+}
+
+/* Starry background effect (optional aesthetic touch) */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><circle cx="10%" cy="10%" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="80%" cy="20%" r="2" fill="rgba(255,255,255,0.2)"/><circle cx="50%" cy="80%" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30%" cy="60%" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+    z-index: -1;
+    pointer-events: none;
+}
+
+#game-container {
+    width: 100%;
+    max-width: 800px;
+    background-color: var(--container-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 40px rgba(157, 78, 221, 0.1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+#story-area {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    min-height: 200px;
+}
+
+#story-text {
+    font-size: 1.5rem;
+    line-height: 1.8;
+    font-weight: 300;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    white-space: pre-wrap;
+}
+
+/* Typing cursor effect */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background-color: var(--accent-color);
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    transition: opacity 1s ease-in;
+    pointer-events: none;
+}
+
+#choices-container.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.choice-btn {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 18px 25px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-weight: 400;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.choice-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(157, 78, 221, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+}
+
+.choice-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.choice-btn:hover {
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 20px rgba(199, 125, 255, 0.15);
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    #game-container {
+        padding: 20px;
+        min-height: 400px;
+    }
+    #story-text {
+        font-size: 1.2rem;
+    }
+    .choice-btn {
+        padding: 15px;
+        font-size: 1rem;
+    }
+}

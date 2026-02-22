@@ -1,0 +1,10 @@
+# Ignore macOS system files
+.DS_Store
+
+# Ignore editors/IDEs config files
+.idea/
+.vscode/
+
+# Node (if used later)
+node_modules/
+package-lock.json
